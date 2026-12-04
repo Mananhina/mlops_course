@@ -1,0 +1,16 @@
+[project]
+name = "mlops-course"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "boto3>=1.44.18",
+    "ipykernel>=7.4.0",
+    "pandas>=3.1.2",
+    "pathlib>=1.0.1",
+    "scikit-learn>=1.9.1",
+]
+
+[tool.uv]
+package = false
