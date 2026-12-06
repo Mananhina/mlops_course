@@ -32,6 +32,7 @@ def read_data():
     # устанавливаем соединение
     s3 = boto3.client(
         "s3",
+        endpoint_url=os.environ["S3_ENDPOINT_URL"]
     )
     # название бакета и ключа все равно читаем
     response = s3.get_object(
@@ -99,8 +100,10 @@ def main():
 
     # сделаем предсказание и выведем метрики
     pred = pipeline.predict(X_test)
-    metrics = metrics(y_test, pred)
-    print("INFO: метрики качества обучения:\n", metrics)
+    scores = metrics(y_test, pred)
+    print("INFO: метрики качества обучения:")
+    for key, value in scores.items():
+        print(f"\t{key}: {value:.3f}")
 
     # читаем путь для сохранения модели
     model_path = Path(os.environ["MODEL_PATH"])
