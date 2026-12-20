@@ -93,8 +93,8 @@ cd mlops_course
 AWS_ACCESS_KEY_ID=<your_key_id>
 AWS_SECRET_ACCESS_KEY=<your_access_key>
 AWS_DEFAULT_REGION=ru-central1
-AWS_ENDPOINT_URL_S3=https://storage.yandexcloud.net
 
+S3_ENDPOINT_URL=https://storage.yandexcloud.net
 S3_BUCKET=mlops26-course-bucket
 S3_KEY=prepared/train.csv
 ```
