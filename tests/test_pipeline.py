@@ -31,6 +31,10 @@ def test_pipeline_transforms_and_predicts(airbnb_data, trained_pipeline):
     # проверяем корректную обработку неизвестного района
     assert (transformed[1, neighbourhood_columns] == 0).all()
 
+    # проверка количества предсказаний
+    predictions = trained_pipeline.predict(sample)
+    assert predictions.shape == (len(sample),)
+
 
 # проверяем, что после загрузки пйплайн выдает те же результаты
 def test_pipeline_predictions_after_pickle_roundtrip(airbnb_data, trained_pipeline, model_path):
